@@ -1,0 +1,679 @@
+{% extends "base.html" %} {% block title %}DiaCare — About Diabetes{% endblock
+%} {% block content %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/about.css') }}"
+/>
+<link
+  href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+  rel="stylesheet"
+/>
+
+<!--  HERO  -->
+<section class="ab-hero">
+  <div class="ab-hero__bg">
+    <img
+      src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1600&q=80&auto=format&fit=crop"
+      alt=""
+      aria-hidden="true"
+    />
+    <div class="ab-hero__overlay"></div>
+  </div>
+  <div class="ab-hero__inner">
+   
+    <h1>Understanding <em>Diabetes</em></h1>
+    <p>
+      Knowledge is your first line of defence. Learn what diabetes is, how to
+      spot it, and how to prevent it.
+    </p>
+    <div class="ab-hero__pills">
+      <a href="#what" class="ab-pill">What Is Diabetes</a>
+      <a href="#types" class="ab-pill">Types</a>
+      <a href="#symptoms" class="ab-pill">Symptoms</a>
+      <a href="#causes" class="ab-pill">Causes</a>
+      <a href="#complications" class="ab-pill">Complications</a>
+      <a href="#future" class="ab-pill">Future</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS DIABETES  -->
+<section id="what" class="ab-what ab-pad">
+  <div class="ab-container ab-split">
+    <div class="ab-split__media">
+      <div class="ab-img-frame">
+        <img
+          src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80&auto=format&fit=crop"
+          alt="Doctor reviewing diabetes data on tablet"
+          loading="lazy"
+        />
+        <div class="ab-img-stat">
+          <span class="ab-stat-big">537M</span>
+          <span class="ab-stat-lbl"
+            >Adults with diabetes worldwide (IDF 2021)</span
+          >
+        </div>
+      </div>
+    </div>
+    <div class="ab-split__copy">
+      <div class="ab-eyebrow">
+        <i class="fas fa-info-circle"></i> The Basics
+      </div>
+      <h2 class="ab-heading">What is <span>Diabetes?</span></h2>
+      <p>
+        Diabetes is a chronic metabolic disease characterised by elevated blood
+        glucose (blood sugar) levels. It occurs when the body either doesn't
+        produce enough insulin or can't effectively use the insulin it produces.
+      </p>
+      <p style="margin-top: 14px">
+        Insulin — a hormone produced by the pancreas — acts as a key that lets
+        glucose enter your cells for energy. Without it working properly,
+        glucose builds up in the bloodstream, causing long-term damage to
+        organs, blood vessels, and nerves.
+      </p>
+      <div class="ab-key-facts">
+        <div class="ab-fact">
+          <i class="fas fa-globe-asia"></i>
+          <div>
+            <strong>1 in 11</strong><span>adults globally has diabetes</span>
+          </div>
+        </div>
+        <div class="ab-fact">
+          <i class="fas fa-exclamation-triangle"></i>
+          <div><strong>50%</strong><span>of cases go undiagnosed</span></div>
+        </div>
+        <div class="ab-fact">
+          <i class="fas fa-chart-line"></i>
+          <div><strong>700M+</strong><span>projected by 2045</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPES  -->
+<section id="types" class="ab-types ab-pad ab-bg-wash">
+  <div class="ab-container">
+    <div class="ab-eyebrow center-e">
+      <i class="fas fa-layer-group"></i> Classification
+    </div>
+    <h2 class="ab-heading text-c">Types of <span>Diabetes</span></h2>
+    <div class="ab-types__grid">
+      <div class="ab-type-card">
+        <div class="ab-type-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=700&q=80&auto=format&fit=crop"
+            alt="Child with insulin injection — Type 1 diabetes"
+            loading="lazy"
+          />
+          <div class="ab-type-badge ab-badge--blue">Autoimmune</div>
+          <div class="ab-type-overlay">
+            
+          </div>
+        </div>
+        <div class="ab-type-card__body">
+          <h3>Type 1 Diabetes</h3>
+          <p>
+            An autoimmune condition where the immune system attacks and destroys
+            insulin-producing beta cells. Requires lifelong insulin therapy.
+            Usually diagnosed in children and young adults — accounts for 5–10%
+            of all cases.
+          </p>
+          <ul class="ab-type-list">
+            <li>
+              <i class="fas fa-circle-check"></i> Requires daily insulin
+              injections or pump
+            </li>
+            <li>
+              <i class="fas fa-circle-check"></i> Cannot currently be prevented
+            </li>
+            <li>
+              <i class="fas fa-circle-check"></i> Often sudden onset in youth
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ab-type-card ab-type-card--featured">
+        <div class="ab-type-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=700&q=80&auto=format&fit=crop"
+            alt="Unhealthy food and sedentary lifestyle — Type 2 diabetes risk"
+            loading="lazy"
+          />
+          <div class="ab-type-badge ab-badge--teal">90% of Cases</div>
+          <div class="ab-type-overlay">
+
+          </div>
+        </div>
+        <div class="ab-type-card__body">
+          <h3>Type 2 Diabetes</h3>
+          <p>
+            The most prevalent form. The body becomes resistant to insulin or
+            doesn't produce enough. Strongly linked to lifestyle, obesity, and
+            family history. Type 2 can often be managed — or even reversed —
+            with diet and exercise.
+          </p>
+          <ul class="ab-type-list">
+            <li>
+              <i class="fas fa-circle-check"></i> Develops slowly over years
+            </li>
+            <li>
+              <i class="fas fa-circle-check"></i> Preventable through lifestyle
+              changes
+            </li>
+            <li>
+              <i class="fas fa-circle-check"></i> DiaCare AI predicts risk for
+              Type 2
+            </li>
+          </ul>
+          <div class="ab-type-diacare-note">
+            <i class="fas fa-robot"></i> DiaCare is trained specifically to
+            detect Type 2 risk
+          </div>
+        </div>
+      </div>
+
+      <div class="ab-type-card">
+        <div class="ab-type-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?w=700&q=80&auto=format&fit=crop"
+            alt="Pregnant woman at medical checkup — gestational diabetes"
+            loading="lazy"
+          />
+          <div class="ab-type-badge ab-badge--pink">Pregnancy</div>
+          <div class="ab-type-overlay">
+          
+          </div>
+        </div>
+        <div class="ab-type-card__body">
+          <h3>Gestational Diabetes</h3>
+          <p>
+            Develops during pregnancy in women who didn't previously have
+            diabetes. Usually resolves after delivery but increases the risk of
+            developing Type 2 for both mother and child. Careful monitoring
+            during pregnancy is essential.
+          </p>
+          <ul class="ab-type-list">
+            <li>
+              <i class="fas fa-circle-check"></i> Affects 1 in 6 pregnancies
+              globally
+            </li>
+            <li>
+              <i class="fas fa-circle-check"></i> Managed through diet and
+              monitoring
+            </li>
+            <li>
+              <i class="fas fa-circle-check"></i> Child may have higher future
+              risk
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYMPTOMS  -->
+<section id="symptoms" class="ab-symptoms ab-pad">
+  <div class="ab-container">
+    <div class="ab-eyebrow center-e">
+      <i class="fas fa-stethoscope"></i> Warning Signs
+    </div>
+    <h2 class="ab-heading text-c">Common <span>Symptoms</span></h2>
+    <p class="ab-sub-text">
+      Symptoms can develop gradually. Many people have Type 2 diabetes for years
+      without knowing. Know the signs.
+    </p>
+    <div class="ab-symptoms__grid">
+      <div class="ab-sym-card">
+        <div class="ab-sym-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=500&q=80&auto=format&fit=crop"
+            alt="Person at bathroom — frequent urination symptom"
+            loading="lazy"
+          />
+          <div class="ab-sym-num">01</div>
+        </div>
+        <div class="ab-sym-card__body">
+          <div class="ab-sym-icon-wrap ab-sym--blue">
+            <i class="fas fa-tint"></i>
+          </div>
+          <h4>Frequent Urination</h4>
+          <p>
+            Kidneys work harder to filter excess blood sugar, causing frequent
+            bathroom trips, especially at night.
+          </p>
+        </div>
+      </div>
+
+      <div class="ab-sym-card">
+        <div class="ab-sym-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1559087867-ce4c91325525?w=500&q=80&auto=format&fit=crop"
+            alt="Person drinking water — increased thirst"
+            loading="lazy"
+          />
+          <div class="ab-sym-num">02</div>
+        </div>
+        <div class="ab-sym-card__body">
+          <div class="ab-sym-icon-wrap ab-sym--teal">
+            <i class="fas fa-droplet"></i>
+          </div>
+          <h4>Increased Thirst</h4>
+          <p>
+            Excess urination causes fluid loss, triggering constant dehydration
+            and an unquenchable need to drink.
+          </p>
+        </div>
+      </div>
+
+      <div class="ab-sym-card">
+        <div class="ab-sym-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=500&q=80&auto=format&fit=crop"
+            alt="Person feeling tired and exhausted — fatigue"
+            loading="lazy"
+          />
+          <div class="ab-sym-num">03</div>
+        </div>
+        <div class="ab-sym-card__body">
+          <div class="ab-sym-icon-wrap ab-sym--purple">
+            <i class="fas fa-battery-quarter"></i>
+          </div>
+          <h4>Fatigue</h4>
+          <p>
+            When cells can't absorb glucose for energy, you feel persistently
+            tired, even after a full night's sleep.
+          </p>
+        </div>
+      </div>
+
+      <div class="ab-sym-card">
+        <div class="ab-sym-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1576669801820-a9ab287ac2d1?w=500&q=80&auto=format&fit=crop"
+            alt="Eye examination for blurred vision"
+            loading="lazy"
+          />
+          <div class="ab-sym-num">04</div>
+        </div>
+        <div class="ab-sym-card__body">
+          <div class="ab-sym-icon-wrap ab-sym--orange">
+            <i class="fas fa-eye"></i>
+          </div>
+          <h4>Blurred Vision</h4>
+          <p>
+            High blood sugar draws fluid from the eye's lens, causing swelling
+            that makes it hard to focus clearly.
+          </p>
+        </div>
+      </div>
+
+      <div class="ab-sym-card">
+        <div class="ab-sym-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&q=80&auto=format&fit=crop"
+            alt="Person on scale — unexplained weight loss"
+            loading="lazy"
+          />
+          <div class="ab-sym-num">05</div>
+        </div>
+        <div class="ab-sym-card__body">
+          <div class="ab-sym-icon-wrap ab-sym--red">
+            <i class="fas fa-weight-scale"></i>
+          </div>
+          <h4>Unexplained Weight Loss</h4>
+          <p>
+            When glucose can't enter cells, the body burns fat and muscle for
+            energy, causing rapid unintended weight loss.
+          </p>
+        </div>
+      </div>
+
+      <div class="ab-sym-card">
+        <div class="ab-sym-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=500&q=80&auto=format&fit=crop"
+            alt="Wound on hand healing slowly"
+            loading="lazy"
+          />
+          <div class="ab-sym-num">06</div>
+        </div>
+        <div class="ab-sym-card__body">
+          <div class="ab-sym-icon-wrap ab-sym--green">
+            <i class="fas fa-bandage"></i>
+          </div>
+          <h4>Slow Healing Wounds</h4>
+          <p>
+            Elevated blood sugar impairs circulation and immune response,
+            meaning cuts and bruises heal much more slowly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAUSES  -->
+<section id="causes" class="ab-causes ab-pad ab-bg-wash">
+  <div class="ab-container">
+    <div class="ab-eyebrow center-e">
+      <i class="fas fa-search"></i> Root Causes
+    </div>
+    <h2 class="ab-heading text-c">What <span>Causes</span> Diabetes?</h2>
+    <p class="ab-sub-text">
+      Diabetes rarely results from a single factor — it's typically a
+      combination of genetics and lifestyle triggers.
+    </p>
+    <div class="ab-causes__grid">
+      <div class="ab-cause-card">
+        <div class="ab-cause-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=500&q=80&auto=format&fit=crop"
+            alt="DNA strand representing genetic factors"
+            loading="lazy"
+          />
+        </div>
+        <div class="ab-cause-card__body">
+          
+          <h4>Genetics &amp; Family History</h4>
+          <p>
+            Having a first-degree relative with diabetes significantly increases
+            your personal risk. Certain gene variants reduce insulin production
+            or increase resistance.
+          </p>
+        </div>
+      </div>
+
+      <div class="ab-cause-card">
+        <div class="ab-cause-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1552058544-f2b08422138a?w=500&q=80&auto=format&fit=crop"
+            alt="Person with obesity — high BMI risk factor"
+            loading="lazy"
+          />
+        </div>
+        <div class="ab-cause-card__body">
+         
+          <h4>Obesity &amp; Excess Body Fat</h4>
+          <p>
+            Abdominal fat in particular contributes heavily to insulin
+            resistance — the defining feature of Type 2 diabetes. BMI over 25
+            significantly raises risk.
+          </p>
+        </div>
+      </div>
+
+      <div class="ab-cause-card">
+        <div class="ab-cause-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&q=80&auto=format&fit=crop"
+            alt="Sedentary person not exercising"
+            loading="lazy"
+          />
+        </div>
+        <div class="ab-cause-card__body">
+         
+          <h4>Sedentary Lifestyle</h4>
+          <p>
+            Physical inactivity worsens insulin sensitivity and promotes weight
+            gain. Regular exercise is one of the most powerful diabetes
+            prevention tools.
+          </p>
+        </div>
+      </div>
+
+      <div class="ab-cause-card">
+        <div class="ab-cause-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80&auto=format&fit=crop"
+            alt="Unhealthy processed junk food diet"
+            loading="lazy"
+          />
+        </div>
+        <div class="ab-cause-card__body">
+         
+          <h4>Poor Diet</h4>
+          <p>
+            Consistently high intake of refined carbohydrates, sugar, and
+            ultra-processed foods overstimulates insulin release and leads to
+            resistance over time.
+          </p>
+        </div>
+      </div>
+
+      <div class="ab-cause-card">
+        <div class="ab-cause-card__img">
+          <img
+            src="https://cdn.sanity.io/images/eztzxh9q/production/49baf8b96f9a81be0ef7b6e4eb672890bfe515bc-2249x1332.jpg?w=3840&q=75&fit=clip&auto=format"
+            alt="Older person — age increases diabetes risk"
+            loading="lazy"
+          />
+        </div>
+        <div class="ab-cause-card__body">
+          
+          <h4>Age</h4>
+          <p>
+            Risk increases notably after age 45, as muscle mass typically
+            decreases and body fat increases. However, Type 2 is increasingly
+            diagnosed in younger adults.
+          </p>
+        </div>
+      </div>
+
+      <div class="ab-cause-card">
+        <div class="ab-cause-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=500&q=80&auto=format&fit=crop"
+            alt="Stressed person — stress raises blood sugar"
+            loading="lazy"
+          />
+        </div>
+        <div class="ab-cause-card__body">
+         
+          <h4>Chronic Stress &amp; Smoking</h4>
+          <p>
+            Both elevate cortisol levels which raise blood sugar and can trigger
+            insulin resistance. Smokers are 30–40% more likely to develop Type 2
+            diabetes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!--  FUTURE -->
+<section id="future" class="ab-future ab-pad">
+  <div class="ab-future__bg">
+    <img
+      src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1600&q=80&auto=format&fit=crop"
+      alt=""
+      aria-hidden="true"
+    />
+    <div class="ab-future__overlay"></div>
+  </div>
+  <div class="ab-container ab-future__inner">
+    <div
+      class="ab-eyebrow"
+      style="
+        background: rgba(0, 191, 166, 0.18);
+        color: #5dfceb;
+        border: 1px solid rgba(0, 191, 166, 0.3);
+      "
+    >
+      <i class="fas fa-rocket"></i> Innovation
+    </div>
+    <h2 class="ab-heading" style="color: #fff; margin-bottom: 12px">
+      The Future of <span>Diabetes Treatment</span>
+    </h2>
+    <p class="ab-sub-text" style="color: rgba(255, 255, 255, 0.7)">
+      Technology is transforming how diabetes is detected, managed, and
+      potentially cured.
+    </p>
+    <div class="ab-future__grid">
+      <div class="ab-future-card">
+        <div class="ab-future-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=500&q=80&auto=format&fit=crop"
+            alt="Artificial intelligence neural network healthcare"
+            loading="lazy"
+          />
+        </div>
+        <div class="ab-future-card__body">
+
+          <h4>AI-Based Monitoring</h4>
+          <p>
+            Machine learning models like DiaCare detect diabetes risk earlier
+            and more accurately, enabling preventive action before symptoms
+            appear.
+          </p>
+        </div>
+      </div>
+
+      <div class="ab-future-card">
+        <div class="ab-future-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=500&q=80&auto=format&fit=crop"
+            alt="Continuous glucose monitoring sensor wearable"
+            loading="lazy"
+          />
+        </div>
+        <div class="ab-future-card__body">
+
+          <h4>Continuous Glucose Monitoring</h4>
+          <p>
+            Wearable CGM sensors provide 24/7 real-time blood sugar tracking
+            without fingerpricks, with alerts sent straight to your smartphone.
+          </p>
+        </div>
+      </div>
+
+      <div class="ab-future-card">
+        <div class="ab-future-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=500&q=80&auto=format&fit=crop"
+            alt="Smart insulin pump automated delivery"
+            loading="lazy"
+          />
+        </div>
+        <div class="ab-future-card__body">
+
+          <h4>Smart Insulin Pumps</h4>
+          <p>
+            Automated closed-loop systems combine CGM with insulin delivery —
+            reacting to blood sugar changes instantly without manual input from
+            the patient.
+          </p>
+        </div>
+      </div>
+
+      <div class="ab-future-card">
+        <div class="ab-future-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=500&q=80&auto=format&fit=crop"
+            alt="DNA genomics personalised medicine"
+            loading="lazy"
+          />
+        </div>
+        <div class="ab-future-card__body">
+         
+          <h4>Personalised Medicine</h4>
+          <p>
+            Genetic profiling enables treatments tailored to an individual's
+            unique metabolic blueprint, moving beyond one-size-fits-all
+            management.
+          </p>
+        </div>
+      </div>
+
+      <div class="ab-future-card">
+        <div class="ab-future-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80&auto=format&fit=crop"
+            alt="Smartwatch wearable health tracking device"
+            loading="lazy"
+          />
+        </div>
+        <div class="ab-future-card__body">
+        
+          <h4>Wearable Health Devices</h4>
+          <p>
+            Next-generation smartwatches track glucose, heart rate, and
+            biomarkers passively — alerting users and doctors to anomalies in
+            real time.
+          </p>
+        </div>
+      </div>
+
+      <div class="ab-future-card">
+        <div class="ab-future-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=500&q=80&auto=format&fit=crop"
+            alt="Medical laboratory stem cell research"
+            loading="lazy"
+          />
+        </div>
+        <div class="ab-future-card__body">
+          
+          <h4>Stem Cell Research</h4>
+          <p>
+            Promising research into regenerating insulin-producing beta cells
+            using stem cell therapy may eventually offer a functional cure for
+            Type 1 diabetes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  CTA STRIP -->
+<section class="ab-cta-strip">
+  <div class="ab-container">
+    <div class="ab-cta-content">
+      <div class="ab-cta-icon"><i class="fas fa-heartbeat"></i></div>
+      <div class="ab-cta-text">
+        <h3>Ready to Check Your Risk?</h3>
+        <p>
+          Use DiaCare's AI model to assess your personal diabetes risk in under
+          5 seconds — completely free.
+        </p>
+      </div>
+      <a href="{{ url_for('predict_page') }}" class="ab-cta-btn">
+        <i class="fas fa-stethoscope"></i> Predict My Risk
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %} {% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const targets = document.querySelectorAll(
+      ".ab-type-card, .ab-sym-card, .ab-cause-card, .ab-comp-card, .ab-future-card, .ab-split__media, .ab-split__copy",
+    );
+    targets.forEach((el, i) => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(30px)";
+      el.style.transition = `opacity .6s ease ${(i % 4) * 0.1}s, transform .6s ease ${(i % 4) * 0.1}s`;
+    });
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.style.opacity = "1";
+            e.target.style.transform = "translateY(0)";
+            obs.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.1 },
+    );
+    targets.forEach((el) => obs.observe(el));
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}DiaCare — Dashboard{% endblock %}
+{% block content %}
+
+<section class="dashboard-page">
+
+  <div class="dashboard-header">
+    <div>
+      <h1>Welcome back, <span>{{ user.name.split()[0] }}</span> 👋</h1>
+      <p>Here's your health summary and prediction history.</p>
+    </div>
+    <a href="{{ url_for('predict_page') }}" class="btn btn-primary"><i class="fas fa-stethoscope"></i> New Prediction</a>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="dash-stats">
+    <div class="dash-stat-card">
+      <div class="dash-stat-icon" style="background:#e8fdfc;color:#00bfa6;">📊</div>
+      <div>
+        <p class="dash-stat-num">{{ pred_count }}</p>
+        <p class="dash-stat-label">Total Predictions</p>
+      </div>
+    </div>
+    <div class="dash-stat-card">
+      <div class="dash-stat-icon" style="background:#fef9e7;color:#f39c12;">📅</div>
+      <div>
+        <p class="dash-stat-num">{{ predictions[0].created_at[:10] if predictions else '—' }}</p>
+        <p class="dash-stat-label">Last Prediction</p>
+      </div>
+    </div>
+    <div class="dash-stat-card">
+      <div class="dash-stat-icon" style="background:#fde8e8;color:#e74c3c;">⚠️</div>
+      <div>
+        <p class="dash-stat-num">{{ predictions[0].risk_category if predictions else '—' }}</p>
+        <p class="dash-stat-label">Latest Risk Level</p>
+      </div>
+    </div>
+    <div class="dash-stat-card">
+      <div class="dash-stat-icon" style="background:#e8f4fd;color:#2980b9;">👤</div>
+      <div>
+        <p class="dash-stat-num">{{ user.created_at[:10] }}</p>
+        <p class="dash-stat-label">Member Since</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile + History -->
+  <div class="dash-grid">
+
+    <!-- Profile Card -->
+    <div class="dash-card profile-card">
+      <h3><i class="fas fa-user-circle"></i> My Profile</h3>
+      <div class="profile-avatar">{{ user.name[0].upper() }}</div>
+      <div class="profile-info">
+        <div class="pinfo-row"><span>Name</span><strong>{{ user.name }}</strong></div>
+        <div class="pinfo-row"><span>Email</span><strong>{{ user.email }}</strong></div>
+        <div class="pinfo-row"><span>Joined</span><strong>{{ user.created_at[:10] }}</strong></div>
+        <div class="pinfo-row"><span>Predictions</span><strong>{{ pred_count }}</strong></div>
+      </div>
+    </div>
+
+    <!-- Recent Predictions Table -->
+    <div class="dash-card history-card">
+      <h3><i class="fas fa-history"></i> Prediction History</h3>
+      {% if predictions %}
+      <div class="table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Risk %</th>
+              <th>Category</th>
+              <th>Result</th>
+              <th>Report</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in predictions %}
+            <tr>
+              <td>{{ p.created_at[:16] }}</td>
+              <td>
+                <div class="mini-progress">
+                  <div class="mini-bar" style="width:{{ p.risk_percent }}%;background:{% if p.risk_category=='Low' %}#27ae60{% elif p.risk_category=='Moderate' %}#f39c12{% else %}#e74c3c{% endif %}"></div>
+                </div>
+                {{ p.risk_percent }}%
+              </td>
+              <td><span class="risk-badge badge-{{ p.risk_category|lower }}">{{ p.risk_category }}</span></td>
+              <td class="{{ 'result-diabetic' if p.result=='Diabetic' else 'result-ok' }}">{{ p.result }}</td>
+              <td><a href="{{ url_for('download_report', pred_id=p.id) }}" class="btn-dl" title="Download PDF"><i class="fas fa-file-pdf"></i></a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="no-history">
+        <div class="no-history-icon">📋</div>
+        <p>No predictions yet. <a href="{{ url_for('predict_page') }}">Make your first prediction</a>.</p>
+      </div>
+      {% endif %}
+    </div>
+
+  </div>
+
+</section>
+{% endblock %}

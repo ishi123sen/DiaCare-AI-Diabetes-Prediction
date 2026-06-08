@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}DiaCare — Sign Up{% endblock %}
+{% block content %}
+<section class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">🩺 Dia<span>Care</span></div>
+    <h2>Create Account</h2>
+    <p class="auth-sub">Join DiaCare for free and monitor your health</p>
+
+    {% if error %}
+    <div class="auth-error"><i class="fas fa-exclamation-circle"></i> {{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('signup') }}">
+      <div class="auth-field">
+        <label><i class="fas fa-user"></i> Full Name</label>
+        <input type="text" name="name" placeholder="John Doe" required/>
+      </div>
+      <div class="auth-field">
+        <label><i class="fas fa-envelope"></i> Email Address</label>
+        <input type="email" name="email" placeholder="you@example.com" required/>
+      </div>
+      <div class="auth-field">
+        <label><i class="fas fa-lock"></i> Password</label>
+        <input type="password" name="password" placeholder="Min. 6 characters" required/>
+      </div>
+      <div class="auth-field">
+        <label><i class="fas fa-lock"></i> Confirm Password</label>
+        <input type="password" name="confirm" placeholder="Repeat password" required/>
+      </div>
+      <button type="submit" class="auth-btn">Create Account <i class="fas fa-arrow-right"></i></button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+  </div>
+
+  <div class="auth-visual">
+    <div class="auth-info-card">
+      <h3>🌟 Get Started Today</h3>
+      <ul>
+        <li><i class="fas fa-check"></i> Free forever — no credit card needed</li>
+        <li><i class="fas fa-check"></i> Instant diabetes risk check</li>
+        <li><i class="fas fa-check"></i> Detailed health reports</li>
+        <li><i class="fas fa-check"></i> Track your health over time</li>
+        <li><i class="fas fa-check"></i> Diet & lifestyle recommendations</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

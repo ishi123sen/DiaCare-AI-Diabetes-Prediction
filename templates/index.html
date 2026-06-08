@@ -1,0 +1,544 @@
+{% extends "base.html" %} {% block title %}DiaCare — AI-Powered Diabetes
+Prediction{% endblock %} {% block content %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/home.css') }}"
+/>
+<link
+  href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+  rel="stylesheet"
+/>
+
+<!-- 
+     HERO -->
+
+<section class="hero-section">
+  <div class="hero-bg">
+    <img
+      class="hero-bg__img"
+      src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=1600&q=80&auto=format&fit=crop"
+      alt=""
+      aria-hidden="true"
+    />
+    <div class="hero-bg__overlay"></div>
+    <div class="hero-bg__grain"></div>
+  </div>
+
+ 
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <i class="fas fa-shield-alt"></i>
+        <span>Trusted AI Health Platform</span>
+      </div>
+      <h1 class="hero-heading">
+        Predict Diabetes Risk<br />
+        <em>Before It Predicts You</em>
+      </h1>
+      <p class="hero-subtext">
+        DiaCare uses advanced machine learning trained on clinical data to give
+        you a personalised diabetes risk assessment — in under 5 seconds.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ url_for('predict_page') }}" class="hbtn hbtn--primary">
+          <i class="fas fa-stethoscope"></i> Get My Risk Score
+        </a>
+        <a href="{{ url_for('about') }}" class="hbtn hbtn--ghost">
+          <i class="fas fa-play-circle"></i> Learn More
+        </a>
+      </div>
+    </div>
+
+  
+  </div>
+
+  <!-- Stats strip -->
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hstat-num" data-target="95">0</span
+      ><span class="hstat-unit">%</span>
+      <p>Model Accuracy</p>
+    </div>
+    <div class="hstat-divider" aria-hidden="true"></div>
+    <div class="hero-stat">
+      <span class="hstat-num" data-target="422">0</span
+      ><span class="hstat-unit">M+</span>
+      <p>People with Diabetes</p>
+    </div>
+    <div class="hstat-divider" aria-hidden="true"></div>
+    <div class="hero-stat">
+      <span class="hstat-num" data-target="8">0</span
+      ><span class="hstat-unit"></span>
+      <p>Clinical Parameters</p>
+    </div>
+    <div class="hstat-divider" aria-hidden="true"></div>
+    <div class="hero-stat">
+      <span class="hstat-num" data-target="5">0</span
+      ><span class="hstat-unit">s</span>
+      <p>To Get Results</p>
+    </div>
+  </div>
+</section>
+
+
+     <!-- TRUSTED BY / LOGOS STRIP -->
+
+<section class="trust-strip">
+  <p class="trust-label">Built on Clinical Data &amp; Standards from</p>
+  <div class="trust-logos">
+    <span><i class="fas fa-hospital-alt"></i> WHO Guidelines</span>
+    <span><i class="fas fa-microscope"></i> PIMA Clinical Dataset</span>
+    <span><i class="fas fa-flask"></i> Scikit-learn ML</span>
+    <span><i class="fas fa-database"></i> 768 Patient Records</span>
+    <span><i class="fas fa-chart-line"></i> Random Forest Model</span>
+  </div>
+</section>
+
+     <!-- WHAT IS DIACARE -->
+
+<section class="about-split section-pad">
+  <div class="about-split__img">
+    <div class="about-img-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700&q=80&auto=format&fit=crop"
+        alt="Doctor reviewing health data on tablet"
+        loading="lazy"
+      />
+     
+    </div>
+  </div>
+  <div class="about-split__text">
+    <div class="section-eyebrow">
+      <i class="fas fa-info-circle"></i> About DiaCare
+    </div>
+    <h2 class="section-heading">
+      Early Detection Saves<br /><span>Lives and Costs</span>
+    </h2>
+    <p class="section-body">
+      DiaCare is an AI-powered healthcare platform that uses a
+      clinically-trained machine learning model to assess your diabetes risk in
+      real time. By analysing 8 key health parameters, our system can flag
+      elevated risk before symptoms appear — giving you time to act.
+    </p>
+    <ul class="about-list">
+      <li>
+        <i class="fas fa-check-circle"></i> Trained on the PIMA Indian Diabetes
+        Dataset (768 records)
+      </li>
+      <li>
+        <i class="fas fa-check-circle"></i> Produces risk percentage, confidence
+        score &amp; category
+      </li>
+      <li>
+        <i class="fas fa-check-circle"></i> Personalised diet &amp; lifestyle
+        recommendations
+      </li>
+      <li>
+        <i class="fas fa-check-circle"></i> Downloadable PDF health report
+      </li>
+    </ul>
+    <a href="{{ url_for('predict_page') }}" class="hbtn hbtn--primary">
+      <i class="fas fa-stethoscope"></i> Start Your Assessment
+    </a>
+  </div>
+</section>
+
+
+     <!-- FEATURES GRID -->
+
+<section class="features-section section-pad bg-wash">
+  <div class="container">
+    <div class="section-eyebrow center-eyebrow">
+      <i class="fas fa-star"></i> Platform Features
+    </div>
+    <h2 class="section-heading text-center">
+      Everything You Need to<br /><span>Understand Your Risk</span>
+    </h2>
+    <div class="features-grid">
+      <div class="feat-card feat-card--primary">
+        <div class="feat-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=500&q=80&auto=format&fit=crop"
+            alt="AI brain analysis"
+            loading="lazy"
+          />
+        </div>
+        
+        <h3>AI Risk Prediction</h3>
+        <p>
+          Enter 8 health parameters and get an instant diabetes risk score
+          powered by a trained machine learning model.
+        </p>
+        <a href="{{ url_for('predict_page') }}" class="feat-link"
+          >Try it now <i class="fas fa-arrow-right"></i
+        ></a>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=500&q=80&auto=format&fit=crop"
+            alt="Analytics chart"
+            loading="lazy"
+          />
+        </div>
+      
+        <h3>Risk Analytics</h3>
+        <p>
+          Visual risk meter, progress bar, and confidence score give you a
+          clear, data-driven picture of your health status.
+        </p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80&auto=format&fit=crop"
+            alt="Healthy food"
+            loading="lazy"
+          />
+        </div>
+       
+        <h3>Diet Guidance</h3>
+        <p>
+          Receive personalised food recommendations — what to eat and what to
+          avoid — tailored to your specific risk level.
+        </p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-card__img">
+          <img
+            src="https://www.healthvectors.ai/blog/storage/2024/05/lab-report-small-size.jpg"
+            alt="Medical report document"
+            loading="lazy"
+          />
+        </div>
+        <div class="feat-card">
+        
+        </div>
+        <h3>PDF Health Report</h3>
+        <p>
+          Download a complete clinical-style PDF report with all parameters,
+          risk scores, and recommendations for your doctor.
+        </p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1551076805-e1869033e561?w=500&q=80&auto=format&fit=crop"
+            alt="Medical history tracking"
+            loading="lazy"
+          />
+        </div>
+       
+        <h3>Prediction History</h3>
+        <p>
+          Track your health progress over time with a personal dashboard showing
+          all past predictions and reports.
+        </p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=500&q=80&auto=format&fit=crop"
+            alt="Security lock"
+            loading="lazy"
+          />
+        </div>
+      
+        <h3>Secure &amp; Private</h3>
+        <p>
+          Your health data stays yours. Encrypted authentication, private
+          accounts, and no data sharing with third parties.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+     <!-- HOW IT WORKS -->
+
+<section class="how-section section-pad">
+  <div class="container">
+    <div class="section-eyebrow center-eyebrow">
+      <i class="fas fa-cogs"></i> How It Works
+    </div>
+    <h2 class="section-heading text-center">
+      From Input to Insight<br /><span>in Four Simple Steps</span>
+    </h2>
+    <div class="how-steps">
+      <div class="how-step">
+        
+        <div class="how-step__img">
+          <img
+            src="https://images.unsplash.com/photo-1455849318743-b2233052fcff?w=400&q=80&auto=format&fit=crop"
+            alt="Create account"
+            loading="lazy"
+          />
+        </div>
+        
+        <h3>Create Account</h3>
+        <p>
+          Sign up in seconds — free, no credit card required. Your data stays
+          private and secure.
+        </p>
+      </div>
+      <div class="how-connector" aria-hidden="true">
+        <i class="fas fa-chevron-right"></i>
+      </div>
+      <div class="how-step">
+   
+        <div class="how-step__img">
+          <img
+            src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&q=80&auto=format&fit=crop"
+            alt="Enter health data"
+            loading="lazy"
+          />
+        </div>
+        
+        <h3>Enter Health Data</h3>
+        <p>
+          Input 8 clinical parameters: glucose, BMI, blood pressure, age,
+          insulin, and more.
+        </p>
+      </div>
+      <div class="how-connector" aria-hidden="true">
+        <i class="fas fa-chevron-right"></i>
+      </div>
+      <div class="how-step">
+    
+        <div class="how-step__img">
+          <img
+            src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&q=80&auto=format&fit=crop"
+            alt="AI processing"
+            loading="lazy"
+          />
+        </div>
+
+        <h3>AI Analysis</h3>
+        <p>
+          Our ML model scales your inputs and runs a trained classifier to
+          calculate your risk score.
+        </p>
+      </div>
+      <div class="how-connector" aria-hidden="true">
+        <i class="fas fa-chevron-right"></i>
+      </div>
+      <div class="how-step">
+      
+        <div class="how-step__img">
+          <img
+            src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&q=80&auto=format&fit=crop"
+            alt="Get results"
+            loading="lazy"
+          />
+        </div>
+       
+        <h3>Get Your Results</h3>
+        <p>
+          Receive a full risk report with recommendations and a downloadable PDF
+          for your doctor.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+     <!-- STATS COUNTERS -->
+
+<section class="stats-section">
+  <div class="stats-bg">
+    <img
+      src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1600&q=80&auto=format&fit=crop"
+      alt=""
+      aria-hidden="true"
+    />
+    <div class="stats-overlay"></div>
+  </div>
+  <div class="stats-inner container">
+    <div class="stat-block">
+      <div class="stat-block__icon"><i class="fas fa-globe-asia"></i></div>
+      <div class="stat-block__num" data-target="422">0</div>
+      <div class="stat-block__unit">Million</div>
+      <p>People with diabetes worldwide (WHO, 2024)</p>
+    </div>
+    <div class="stat-block">
+      <div class="stat-block__icon"><i class="fas fa-robot"></i></div>
+      <div class="stat-block__num" data-target="95">0</div>
+      <div class="stat-block__unit">%</div>
+      <p>DiaCare model accuracy on test data</p>
+    </div>
+    <div class="stat-block">
+      <div class="stat-block__icon"><i class="fas fa-clock"></i></div>
+      <div class="stat-block__num" data-target="5">0</div>
+      <div class="stat-block__unit">Seconds</div>
+      <p>Average time to receive your full risk report</p>
+    </div>
+    <div class="stat-block">
+      <div class="stat-block__icon"><i class="fas fa-vials"></i></div>
+      <div class="stat-block__num" data-target="8">0</div>
+      <div class="stat-block__unit">Parameters</div>
+      <p>Clinical health metrics analysed per prediction</p>
+    </div>
+  </div>
+</section>
+
+
+
+     <!-- DIABETES AWARENESS -->
+
+<section class="awareness-section section-pad bg-wash">
+  <div class="container">
+    <div class="section-eyebrow center-eyebrow">
+      <i class="fas fa-heartbeat"></i> Diabetes Awareness
+    </div>
+    <h2 class="section-heading text-center">
+      Know the Signs.<br /><span>Take Action Early.</span>
+    </h2>
+    <div class="awareness-grid">
+      <div class="aw-card aw-card--what">
+        <div class="aw-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=500&q=80&auto=format&fit=crop"
+            alt="Diabetes awareness"
+            loading="lazy"
+          />
+        </div>
+        <div class="aw-card__body">
+         
+          <h3>What is Diabetes?</h3>
+          <p>
+            A chronic condition where the body can't properly regulate blood
+            sugar, either due to insufficient insulin production or insulin
+            resistance. Affects 1 in 11 adults globally.
+          </p>
+          <a href="{{ url_for('about') }}" class="aw-link"
+            >Learn more <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+      </div>
+      <div class="aw-card aw-card--symptoms">
+        <div class="aw-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=500&q=80&auto=format&fit=crop"
+            alt="Medical symptoms"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="aw-card__body">
+          
+       
+          <h3>Common Symptoms</h3>
+          <ul class="aw-list">
+            <li><i class="fas fa-tint"></i> Frequent urination</li>
+            <li><i class="fas fa-glass-water-droplet"></i> Increased thirst</li>
+            <li><i class="fas fa-tired"></i> Fatigue &amp; weakness</li>
+            <li><i class="fas fa-eye"></i> Blurred vision</li>
+          </ul>
+          <a href="{{ url_for('about') }}#symptoms" class="aw-link"
+            >See all symptoms <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+      </div>
+      <div class="aw-card aw-card--risk">
+        <div class="aw-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=500&q=80&auto=format&fit=crop"
+            alt="Risk factors"
+            loading="lazy"
+          />
+        </div>
+        <div class="aw-card__body">
+          
+           
+      
+          <h3>Risk Factors</h3>
+          <ul class="aw-list">
+            <li><i class="fas fa-dna"></i> Family history</li>
+            <li><i class="fas fa-weight"></i> Obesity (BMI &gt; 25)</li>
+            <li><i class="fas fa-couch"></i> Sedentary lifestyle</li>
+            <li><i class="fas fa-birthday-cake"></i> Age over 45</li>
+          </ul>
+          <a href="{{ url_for('about') }}#types" class="aw-link"
+            >Understand risk <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+      </div>
+      <div class="aw-card aw-card--prevent">
+        <div class="aw-card__img">
+          <img
+            src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&q=80&auto=format&fit=crop"
+            alt="Prevention exercise"
+            loading="lazy"
+          />
+        </div>
+        <div class="aw-card__body">
+         
+          <h3>Prevention Tips</h3>
+          <ul class="aw-list">
+            <li><i class="fas fa-running"></i> Exercise 30 min/day</li>
+            <li><i class="fas fa-leaf"></i> Eat whole foods</li>
+            <li><i class="fas fa-tachometer-alt"></i> Monitor blood sugar</li>
+            <li><i class="fas fa-user-md"></i> Regular check-ups</li>
+          </ul>
+          <a href="{{ url_for('about') }}#prevention" class="aw-link"
+            >Prevention guide <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+     <!--call to action-->
+
+<section class="cta-section">
+  <div class="cta-bg">
+    <img
+      src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1400&q=80&auto=format&fit=crop"
+      alt=""
+      aria-hidden="true"
+    />
+    <div class="cta-overlay"></div>
+  </div>
+  <div class="cta-inner container">
+    <div class="cta-text">
+      <div class="cta-eyebrow">
+        <i class="fas fa-heartbeat"></i> Your Health Matters
+      </div>
+      <h2>Take Control of Your<br />Health Today</h2>
+      <p>
+        Millions of people are living with undiagnosed diabetes. A 5-second AI
+        assessment could be the most important health decision you make this
+        year.
+      </p>
+      <div class="cta-actions">
+        <a href="{{ url_for('predict_page') }}" class="hbtn hbtn--white">
+          <i class="fas fa-stethoscope"></i> Predict My Risk — Free
+        </a>
+        <a href="{{ url_for('about') }}" class="hbtn hbtn--ghost-white">
+          <i class="fas fa-info-circle"></i> Learn About Diabetes
+        </a>
+      </div>
+    </div>
+    <div class="cta-visual">
+      <img
+        src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=550&q=80&auto=format&fit=crop"
+        alt="Doctor with tablet showing health analytics"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
+
+{% endblock %} {% block scripts %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}DiaCare — Contact Us{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <h1><span>Contact</span> Us</h1>
+  <p>Have questions or feedback? We'd love to hear from you.</p>
+</section>
+
+<section class="contact-section">
+  <div class="contact-grid">
+
+    <!-- Contact Info -->
+    <div class="contact-info">
+      <h3>Get in Touch</h3>
+      <p>Reach out with any questions about DiaCare, diabetes information, or technical support.</p>
+      <div class="contact-item"><i class="fas fa-envelope"></i><div><h4>Email</h4><p>support@diacare.health</p></div></div>
+      <div class="contact-item"><i class="fas fa-map-marker-alt"></i><div><h4>Location</h4><p>Health Innovation Hub, Bhopal, MP, India</p></div></div>
+      <div class="contact-item"><i class="fas fa-clock"></i><div><h4>Response Time</h4><p>Within 24–48 business hours</p></div></div>
+      <div class="contact-note">
+        <i class="fas fa-info-circle"></i>
+        <p><strong>Medical Disclaimer:</strong> DiaCare provides AI-based risk estimates for informational purposes only. Please consult a qualified healthcare professional for medical advice and diagnosis.</p>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-form-card">
+      {% if success %}
+      <div class="contact-success">
+        <div class="success-icon">✅</div>
+        <h3>Message Sent!</h3>
+        <p>Thank you for reaching out. We'll respond within 24–48 hours.</p>
+        <a href="{{ url_for('contact') }}" class="btn btn-primary" style="margin-top:16px;">Send Another</a>
+      </div>
+      {% else %}
+      <h3>Send a Message</h3>
+      <form method="POST" action="{{ url_for('contact') }}">
+        <div class="auth-field">
+          <label><i class="fas fa-user"></i> Your Name</label>
+          <input type="text" name="name" placeholder="John Doe" required/>
+        </div>
+        <div class="auth-field">
+          <label><i class="fas fa-envelope"></i> Email Address</label>
+          <input type="email" name="email" placeholder="you@example.com" required/>
+        </div>
+        <div class="auth-field">
+          <label><i class="fas fa-tag"></i> Subject</label>
+          <input type="text" name="subject" placeholder="How can we help?"/>
+        </div>
+        <div class="auth-field">
+          <label><i class="fas fa-comment-alt"></i> Message</label>
+          <textarea name="message" rows="5" placeholder="Write your message here..." required></textarea>
+        </div>
+        <button type="submit" class="auth-btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </form>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

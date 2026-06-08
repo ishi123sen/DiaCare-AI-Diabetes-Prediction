@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% block title %}DiaCare — Diabetes Prediction{% endblock %}
+{% block content %}
+
+<section class="prediction-page">
+
+  <div class="predict-header">
+    <h1><i class="fas fa-stethoscope"></i> Diabetes Risk Prediction</h1>
+    <p>Enter your health values below and let DiaCare AI predict your diabetes risk instantly.</p>
+  </div>
+
+  <div class="predict-container" id="predictContainer">
+
+    <!--  FORM CARD  -->
+    <div class="predict-form-wrap">
+      <div class="form-card">
+        <div class="form-card-header">
+          <i class="fas fa-clipboard-list"></i> Health Parameters
+        </div>
+
+        <form id="predictForm">
+
+          <!-- Pregnancies -->
+          <div class="input-group">
+            <label><i class="fas fa-baby"></i> Pregnancies
+              <span class="tooltip-icon" data-tip="Number of times pregnant. Enter 0 if male or never pregnant.">?</span>
+            </label>
+            <input type="number" id="pregnancies" min="0" max="20" placeholder="e.g. 2" required/>
+            <span class="range-hint">Recommended range: 0 – 17</span>
+            <span class="input-warn" id="warn_pregnancies"></span>
+          </div>
+
+          <!-- Glucose -->
+          <div class="input-group">
+            <label><i class="fas fa-tint"></i> Glucose Level
+              <span class="tooltip-icon" data-tip="Plasma glucose concentration (mg/dL) measured during oral glucose tolerance test.">?</span>
+            </label>
+            <input type="number" id="glucose" min="0" max="300" placeholder="e.g. 120" required/>
+            <span class="range-hint">Normal range: 70 – 140 mg/dL</span>
+            <span class="input-warn" id="warn_glucose"></span>
+          </div>
+
+          <!-- Blood Pressure -->
+          <div class="input-group">
+            <label><i class="fas fa-heartbeat"></i> Blood Pressure
+              <span class="tooltip-icon" data-tip="Diastolic blood pressure measured in mmHg.">?</span>
+            </label>
+            <input type="number" id="bloodpressure" min="0" max="200" placeholder="e.g. 80" required/>
+            <span class="range-hint">Recommended: 60 – 120 mmHg</span>
+            <span class="input-warn" id="warn_bloodpressure"></span>
+          </div>
+
+          <!-- Skin Thickness -->
+          <div class="input-group">
+            <label><i class="fas fa-ruler"></i> Skin Thickness
+              <span class="tooltip-icon" data-tip="Triceps skinfold thickness in millimeters — measures body fat.">?</span>
+            </label>
+            <input type="number" id="skinthickness" min="0" max="100" placeholder="e.g. 25" required/>
+            <span class="range-hint">Recommended: 10 – 50 mm</span>
+            <span class="input-warn" id="warn_skinthickness"></span>
+          </div>
+
+          <!-- Insulin -->
+          <div class="input-group">
+            <label><i class="fas fa-syringe"></i> Insulin Level
+              <span class="tooltip-icon" data-tip="2-hour serum insulin (μU/mL). Enter 0 if unknown.">?</span>
+            </label>
+            <input type="number" id="insulin" min="0" max="1000" placeholder="e.g. 80" required/>
+            <span class="range-hint">Recommended: 15 – 276 μU/mL</span>
+            <span class="input-warn" id="warn_insulin"></span>
+          </div>
+
+          <!-- BMI -->
+          <div class="input-group">
+            <label><i class="fas fa-weight"></i> BMI (Body Mass Index)
+              <span class="tooltip-icon" data-tip="Weight in kg divided by height in m². Healthy BMI: 18.5–24.9.">?</span>
+            </label>
+            <input type="number" step="0.1" id="bmi" min="10" max="70" placeholder="e.g. 26.5" required/>
+            <span class="range-hint">Healthy range: 18.5 – 24.9</span>
+            <span class="input-warn" id="warn_bmi"></span>
+          </div>
+
+          <!-- DPF -->
+          <div class="input-group">
+            <label><i class="fas fa-dna"></i> Diabetes Pedigree Function
+              <span class="tooltip-icon" data-tip="Scores family history's influence on diabetes likelihood. Range: 0.08–2.5.">?</span>
+            </label>
+            <input type="number" step="0.001" id="dpf" min="0" max="3" placeholder="e.g. 0.5" required/>
+            <span class="range-hint">Recommended: 0.08 – 2.5</span>
+            <span class="input-warn" id="warn_dpf"></span>
+          </div>
+
+          <!-- Age -->
+          <div class="input-group">
+            <label><i class="fas fa-user"></i> Age
+              <span class="tooltip-icon" data-tip="Your current age in years.">?</span>
+            </label>
+            <input type="number" id="age" min="1" max="120" placeholder="e.g. 35" required/>
+            <span class="range-hint">Recommended: 18 – 100 years</span>
+            <span class="input-warn" id="warn_age"></span>
+          </div>
+
+          <button type="submit" class="predict-btn" id="predictBtn">
+            <i class="fas fa-brain"></i> Analyse & Predict
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- RESULT PANEL  -->
+    <div class="result-panel" id="resultPanel">
+
+      <!-- Default state -->
+      <div class="result-empty" id="resultEmpty">
+     
+        <h3>Ready to Analyse</h3>
+        <p>Fill in all health parameters on the left and click <strong>Analyse & Predict</strong> to get your personalised diabetes risk report.</p>
+        <div class="result-tips">
+          <p><i class="fas fa-lightbulb"></i> <strong>Tip:</strong> Hover over the <span class="tip-badge">?</span> icons for field guidance.</p>
+        </div>
+      </div>
+
+      <!-- Loader -->
+      <div class="result-loading" id="resultLoading" style="display:none">
+        <div class="spinner"></div>
+        <p>Analysing your health data…</p>
+      </div>
+
+      <!-- Result Content -->
+      <div id="resultContent" style="display:none">
+
+        <div class="result-header" id="resultHeader">
+          <div class="result-icon" id="resultIcon"></div>
+          <h2 id="resultTitle"></h2>
+          <p id="resultSubtitle"></p>
+        </div>
+
+        <!-- Circular Risk Meter -->
+        <div class="risk-meter-wrap">
+          <svg class="risk-circle" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#e0f7f5" stroke-width="12"/>
+            <circle id="riskArc" cx="60" cy="60" r="50" fill="none" stroke="#00bfa6"
+                    stroke-width="12" stroke-dasharray="314" stroke-dashoffset="314"
+                    stroke-linecap="round" transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="risk-meter-text">
+            <span class="risk-pct" id="riskPct">0%</span>
+            <span class="risk-label">Risk</span>
+          </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="result-stats">
+          <div class="res-stat">
+            <p class="res-stat-val" id="resCat">—</p>
+            <p class="res-stat-label">Risk Category</p>
+          </div>
+          <div class="res-stat">
+            <p class="res-stat-val" id="resConf">—</p>
+            <p class="res-stat-label">Confidence</p>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-wrap">
+          <div class="progress-labels">
+            <span>Low Risk</span><span>Moderate</span><span>High Risk</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="recommendations" id="recommendations">
+          <h3><i class="fas fa-notes-medical"></i> Health Recommendations</h3>
+          <ul id="recList"></ul>
+
+          <div class="diet-grid">
+            <div class="diet-card diet-eat">
+              <h4><i class="fas fa-check-circle"></i> Foods to Eat</h4>
+              <ul id="eatList"></ul>
+            </div>
+            <div class="diet-card diet-avoid">
+              <h4><i class="fas fa-times-circle"></i> Foods to Avoid</h4>
+              <ul id="avoidList"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Download Button -->
+        <a id="downloadBtn" href="#" class="btn btn-download" target="_blank">
+          <i class="fas fa-file-pdf"></i> Download PDF Report
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+{% endblock %}

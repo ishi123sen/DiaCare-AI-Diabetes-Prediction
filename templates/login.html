@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}DiaCare — Login{% endblock %}
+{% block content %}
+<section class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">🩺 Dia<span>Care</span></div>
+    <h2>Welcome Back</h2>
+    <p class="auth-sub">Login to access your health dashboard</p>
+
+    {% if error %}
+    <div class="auth-error"><i class="fas fa-exclamation-circle"></i> {{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+      <div class="auth-field">
+        <label><i class="fas fa-envelope"></i> Email Address</label>
+        <input type="email" name="email" placeholder="you@example.com" required/>
+      </div>
+      <div class="auth-field">
+        <label><i class="fas fa-lock"></i> Password</label>
+        <input type="password" name="password" placeholder="••••••••" required/>
+      </div>
+      <button type="submit" class="auth-btn">Login <i class="fas fa-arrow-right"></i></button>
+    </form>
+
+    <p class="auth-switch">Don't have an account? <a href="{{ url_for('signup') }}">Sign Up Free</a></p>
+  </div>
+
+  <div class="auth-visual">
+    <div class="auth-info-card">
+      <h3>🛡️ Why DiaCare?</h3>
+      <ul>
+        <li><i class="fas fa-check"></i> AI-powered risk assessment</li>
+        <li><i class="fas fa-check"></i> Save prediction history</li>
+        <li><i class="fas fa-check"></i> Downloadable PDF reports</li>
+        <li><i class="fas fa-check"></i> Personalised recommendations</li>
+        <li><i class="fas fa-check"></i> Secure & private data</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}
