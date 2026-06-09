@@ -1,0 +1,5 @@
+diacare.db
+__pycache__/
+*.pyc
+.env
+*.pkl.bak

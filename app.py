@@ -15,7 +15,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 from reportlab.lib.units import cm
 
 app = Flask(__name__)
-app.secret_key = "diacare_secret_key_2026"
+app.secret_key = os.environ.get("SECRET_KEY", "diacare_secret_key_2026")
 
 # ── Load ML Model & Scaler ───────────────────
 model = pickle.load(open("diabetes_model.pkl", "rb"))
@@ -269,6 +269,5 @@ def download_report(pred_id):
     doc.build(story)
     buffer.seek(0)
     return send_file(buffer, as_attachment=True, download_name=f"DiaCare_Report_{pred_id}.pdf", mimetype="application/pdf")
-
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False, host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
